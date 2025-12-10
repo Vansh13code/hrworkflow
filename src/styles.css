@@ -1,0 +1,215 @@
+body {
+  margin: 0;
+  background: #0d1117;
+  color: #e6edf3;
+  font-family: "Inter", sans-serif;
+}
+
+.mainArea {
+  display: flex;
+  height: 100vh;
+}
+
+.sideBar {
+  width: 220px;
+  padding: 15px;
+  background: #161b22;
+  border-right: 1px solid #30363d;
+}
+
+.sideBar div[draggable] {
+  margin: 8px 0;
+  padding: 8px;
+  background: #21262d;
+  border-radius: 6px;
+  cursor: grab;
+  font-size: 14px;
+}
+
+.canvasWrap {
+  flex: 1;
+}
+
+.panelWrap {
+  width: 330px;
+  padding: 10px;
+  background: #161b22;
+  border-left: 1px solid #30363d;
+  overflow: auto;
+}
+
+.btnSmall {
+  background: #238636;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: none;
+  color: white;
+  font-size: 13px;
+  cursor: pointer;
+  margin: 5px 0;
+}
+
+.nodeBox {
+  padding: 8px;
+  border-radius: 6px;
+  background: #1f242c;
+  border: 1px solid #444c56;
+  box-shadow: 0 0 5px #00000055;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-40px); opacity: 0;}
+  to { transform: translateY(0); opacity: 1;}
+}
+/* Running Animation: Node Glow */
+.node-running {
+  animation: nodePulse 1.2s infinite ease-in-out;
+  box-shadow: 0 0 12px #58a6ff !important;
+  border-color: #58a6ff !important;
+}
+
+@keyframes nodePulse {
+  0% { transform: scale(1); box-shadow: 0 0 6px #58a6ff; }
+  50% { transform: scale(1.03); box-shadow: 0 0 12px #58a6ff; }
+  100% { transform: scale(1); box-shadow: 0 0 6px #58a6ff; }
+}
+
+/* Running Animation: Edge Glow */
+.edge-running path {
+  stroke: #58a6ff !important;
+  stroke-width: 3 !important;
+  animation: edgeFlow 1s infinite linear;
+}
+
+@keyframes edgeFlow {
+  from { stroke-dashoffset: 20; }
+  to { stroke-dashoffset: 0; }
+}
+/* Make nodes professional & smooth */
+.react-flow__node {
+  border: 2px solid #374151;
+  border-radius: 10px;
+  padding: 12px;
+  background: #1f2937;
+  color: white;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.react-flow__node:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 10px rgba(88,166,255,0.4);
+}
+
+/* Smooth edge look */
+.react-flow__edge-path {
+  stroke-width: 2.5 !important;
+  stroke: #4b5563 !important;
+  transition: stroke 0.3s ease;
+}
+.sideBar div {
+  padding: 10px;
+  background: #111827;
+  color: white;
+  border-radius: 6px;
+  margin: 8px 0;
+  cursor: grab;
+  transition: 0.2s ease;
+  border: 1px solid #1f2937;
+}
+
+.sideBar div:hover {
+  background: #1f2937;
+  transform: translateX(4px);
+}
+/* --------------------------------------
+    PRO MODE ANIMATIONS
+----------------------------------------*/
+
+/* Node Glow + Elastic Expansion */
+.node-running-pro {
+  animation: nodeBounce 0.6s ease-out, nodeGlow 1.5s infinite ease-in-out;
+  transform-origin: center;
+  box-shadow: 0 0 18px #74c0ff !important;
+  border-color: #74c0ff !important;
+}
+
+@keyframes nodeBounce {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+  100% { transform: scale(1.02); }
+}
+
+@keyframes nodeGlow {
+  0% { box-shadow: 0 0 5px #74c0ff; }
+  50% { box-shadow: 0 0 14px #74c0ff; }
+  100% { box-shadow: 0 0 5px #74c0ff; }
+}
+
+/* Flowing Gradient Edge Animation */
+.edge-running-pro path {
+  stroke: url(#flowGradient) !important;
+  stroke-width: 3px;
+  animation: flowDash 1.6s linear infinite;
+}
+
+@keyframes flowDash {
+  from { stroke-dashoffset: 50; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* Moving tracer dot */
+.tracer-dot {
+  fill: #74c0ff;
+  stroke: white;
+  stroke-width: 1;
+  r: 6;
+  animation: tracerPulse 1s infinite ease-in-out;
+}
+
+@keyframes tracerPulse {
+  0% { r: 5; }
+  50% { r: 7; }
+  100% { r: 5; }
+}
+
+/* Dim canvas during animation */
+.canvas-dim {
+  filter: brightness(0.4);
+  transition: 0.3s ease;
+}
+
+/* Spotlight effect */
+.spotlight {
+  position: absolute;
+  pointer-events: none;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.15), transparent 70%);
+  animation: spotFade 0.4s ease;
+}
+
+@keyframes spotFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Progress bar at top */
+.progress-bar {
+  position: fixed;
+  top: 55px;
+  left: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #2b8eff, #74c0ff);
+  z-index: 2000;
+  transition: width 0.3s ease;
+}
